@@ -12,7 +12,7 @@
 
 <p align="center">
 <a href="./dataset/osint-brazuca-regex-br.json"><img alt="Regex Brasil" src="https://img.shields.io/badge/Brasil-134_regex-1E88E5?style=for-the-badge&logo=awesomelists&logoColor=white"></a>
-<a href="./dataset/osint-brazuca-regex-geral.json"><img alt="Regex Geral" src="https://img.shields.io/badge/Geral-212_regex-2E7D32?style=for-the-badge&logo=bookstack&logoColor=white"></a>
+<a href="./dataset/osint-brazuca-regex-geral.json"><img alt="Regex Geral" src="https://img.shields.io/badge/Geral-213_regex-2E7D32?style=for-the-badge&logo=bookstack&logoColor=white"></a>
 <a href="./dataset/osint-brazuca-regex.json"><img alt="Formato" src="https://img.shields.io/badge/Formato-JSON-EF6C00?style=for-the-badge&logo=json&logoColor=white"></a>
 <a href="#introdução"><img alt="OSINT Brasil" src="https://img.shields.io/badge/OSINT-Brasil-00838F?style=for-the-badge&logo=googleearth&logoColor=white"></a>
 </p>
@@ -44,7 +44,7 @@ As regex são mantidas em **dois arquivos, por contexto**. Use o que fizer senti
 | Arquivo | Conteúdo | Categorias | Regex |
 |---|---|---|---|
 | [`osint-brazuca-regex-br.json`](./dataset/osint-brazuca-regex-br.json) | Identificadores brasileiros: CPF, CNPJ, PIX, IE por UF, contas bancárias, CNH, título de eleitor, processo CNJ... | 43 | 134 |
-| [`osint-brazuca-regex-geral.json`](./dataset/osint-brazuca-regex-geral.json) | Padrões universais: wallets cripto, IPv4/IPv6, domínios, URLs, tokens de API, hashes, redes sociais... | 24 | 212 |
+| [`osint-brazuca-regex-geral.json`](./dataset/osint-brazuca-regex-geral.json) | Padrões universais: wallets cripto, IPv4/IPv6, domínios, URLs, tokens de API, hashes, redes sociais... | 24 | 213 |
 
 > [!NOTE]
 > Quatro categorias (`creditCard`, `socialMedia`, `apiCredentials`, `vehicles`) existem nos **dois** arquivos: a parte brasileira (Elo, Hipercard, WhatsApp com DDD, Mercado Pago, Pagar.me, Asaas, ANTT) fica no arquivo BR, o resto no geral.
@@ -53,7 +53,7 @@ As regex são mantidas em **dois arquivos, por contexto**. Use o que fizer senti
 > **Sem rede**. Não há consultas, verificadores ou qualquer interação com APIs externas; toda validação é realizada localmente, com regex e Python.
 
 > [!WARNING]
-> **Arquivo legado.** O [`osint-brazuca-regex.json`](./dataset/osint-brazuca-regex.json) unificado continua disponível, com as 346 regex, para não quebrar quem já consome a URL crua. Ele passou a ser **um artefato gerado** a partir dos dois arquivos acima (`python3 dataset/build.py`) e está descontinuado; novos consumidores devem apontar para os arquivos separados.
+> **Arquivo legado.** O [`osint-brazuca-regex.json`](./dataset/osint-brazuca-regex.json) unificado continua disponível, com as 347 regex, para não quebrar quem já consome a URL crua. Ele passou a ser **um artefato gerado** a partir dos dois arquivos acima (`python3 dataset/build.py`) e está descontinuado; novos consumidores devem apontar para os arquivos separados.
 
 > [!IMPORTANT]
 > **Compatibilidade de engine.** Algumas expressões usam a flag inline `(?i)` no início do padrão e outras usam _lookaround_ (`(?=`, `(?!`, `(?<!`). A flag inline funciona em Python, PCRE e Go, mas **não** é aceita pelo `RegExp` do JavaScript. Nesse caso, remova o `(?i)` e passe a flag `i` na construção da expressão. _Lookaround_ não é suportado pelo RE2 (Go).
@@ -566,6 +566,11 @@ python3 osint_regex_scan.py ./dump --categories meus_vips --js-db ./dataset/test
 ## Litecoin (LTC)
 ```
 ^(L|M|ltc1)[a-zA-Z0-9]{26,42}$
+```
+
+## Nano (XNO)
+```
+^(nano|xrb)_[13][13456789abcdefghijkmnopqrstuwxyz]{59}$
 ```
 
 ## Carteiras Multi-chain (detecção genérica)

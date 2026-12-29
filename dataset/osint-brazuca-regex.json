@@ -63,6 +63,10 @@
         {
             "regex": "\\b(?:[a-z]{3,8}\\s+){11}[a-z]{3,8}\\b",
             "description": "Seed phrase BIP-39 (12 palavras) - alto recall, exige validação contra a wordlist oficial"
+        },
+        {
+            "regex": "\\b(?:nano|xrb)_[13][13456789abcdefghijkmnopqrstuwxyz]{59}\\b",
+            "description": "Nano (XNO) - Endereço de carteira (nano_ ou o prefixo antigo xrb_)"
         }
     ],
     "boleto": [

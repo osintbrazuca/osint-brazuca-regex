@@ -2,7 +2,7 @@
 
 Scanner de regex OSINT baseado no dataset público
 [`osint-brazuca-regex`](https://github.com/osintbrazuca/osint-brazuca-regex)
-(63 categorias / 346 padrões: CPF, CNPJ, e-mail, telefone, cartões, wallets
+(63 categorias / 347 padrões: CPF, CNPJ, e-mail, telefone, cartões, wallets
 cripto, chave PIX, tokens de API/segredos, IPv4/IPv6, domínios .br, .onion,
 dados bancários de 26 bancos, etc).
 
@@ -15,7 +15,7 @@ dados bancários de 26 bancos, etc).
 
 - `osint_regex_scan.py`: script principal.
 - `dataset/osint-brazuca-regex-br.json`: regex de contexto brasileiro (43 categorias, 134 padrões).
-- `dataset/osint-brazuca-regex-geral.json`: regex de contexto geral (24 categorias, 212 padrões).
+- `dataset/osint-brazuca-regex-geral.json`: regex de contexto geral (24 categorias, 213 padrões).
 - `dataset/osint-brazuca-regex.json`: união dos dois, **legado/gerado**; o script não o usa por padrão.
 - `dataset/build.py`: regenera o unificado a partir dos dois (`--check` valida, `--split` divide).
 - `requirements.txt`: pacotes **opcionais** (`pypdf`, `chardet`). O núcleo não precisa de nada.
@@ -198,7 +198,7 @@ Ambos aparecem no resumo final e podem ser desativados com `0`.
     (`global flags not at the start of the expression`), e o script extrai
     a flag e aplica globalmente via `re.compile(pattern, re.IGNORECASE)`.
 
-  Todos os 346 padrões do JSON foram testados e compilam corretamente após
+  Todos os 347 padrões do JSON foram testados e compilam corretamente após
   essa normalização.
 
 ## Observação sobre falsos positivos
