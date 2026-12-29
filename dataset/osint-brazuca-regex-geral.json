@@ -45,6 +45,10 @@
             "description": "Monero (XMR) - Endereço padrão (4...) ou subendereço (8...)"
         },
         {
+            "regex": "\\b(?:nano|xrb)_[13][13456789abcdefghijkmnopqrstuwxyz]{59}\\b",
+            "description": "Nano (XNO) - Endereço de carteira (nano_ ou o prefixo antigo xrb_)"
+        },
+        {
             "regex": "\\bbc1p[023456789acdefghjklmnpqrstuvwxyz]{58}\\b",
             "description": "Bitcoin Taproot (BTC) - Endereço bech32m (bc1p)"
         },
